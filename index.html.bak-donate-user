@@ -1,0 +1,1361 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Wealth Tree 2026 - Admin</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#f1f5f9;
+    color:#0f172a;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.top{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#0f172a;
+    color:#fff;
+    box-shadow:0 3px 12px rgba(15,23,42,.25);
+}
+
+.brand{
+    padding:15px 16px 11px;
+}
+
+.brand-title{
+    font-size:22px;
+    font-weight:900;
+}
+
+.brand-admin{
+    margin-top:6px;
+    font-size:14px;
+    color:#cbd5e1;
+    font-weight:700;
+}
+
+.top-line{
+    height:1px;
+    background:#334155;
+    margin:0 14px;
+}
+
+/* =========================
+   ICON NAV
+========================= */
+
+.icon-nav{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:7px;
+    padding:10px 9px 12px;
+}
+
+.icon-nav a,
+.icon-nav button{
+    width:100%;
+    height:48px;
+    border:0;
+    border-radius:10px;
+    background:#14b8a6;
+    color:#fff;
+    font-size:24px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+.icon-nav a.active{
+    background:#0f766e;
+    box-shadow:0 4px 12px rgba(20,184,166,.38);
+}
+
+.logout-form{
+    margin:0;
+    padding:0;
+}
+
+/* =========================
+   CONTENT
+========================= */
+
+.wrap{
+    max-width:1500px;
+    margin:auto;
+    padding:14px;
+}
+
+.page-title{
+    margin:4px 0 14px;
+    font-size:23px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(5,minmax(150px,1fr));
+    gap:12px;
+}
+
+.card,
+.panel{
+    background:#fff;
+    border-radius:14px;
+    padding:16px;
+    box-shadow:0 2px 10px #0f172a12;
+}
+
+.card b{
+    font-size:24px;
+    display:block;
+    margin-top:8px;
+}
+
+.panel{
+    margin-top:16px;
+}
+
+h2{
+    margin:0 0 12px;
+}
+
+h3{
+    margin-top:22px;
+}
+
+.tabs{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin:12px 0;
+}
+
+.tabs a{
+    background:#e2e8f0;
+    padding:9px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    color:#0f172a;
+    font-weight:700;
+}
+
+.tabs a.active{
+    background:#0f766e;
+    color:#fff;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+}
+
+th,
+td{
+    text-align:left;
+    border-bottom:1px solid #e2e8f0;
+    padding:9px;
+    vertical-align:top;
+}
+
+th{
+    background:#f8fafc;
+}
+
+.scroll{
+    overflow:auto;
+    width:100%;
+}
+
+.row{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+input,
+select,
+button,
+textarea{
+    padding:9px;
+    border:1px solid #cbd5e1;
+    border-radius:8px;
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+    font-weight:700;
+}
+
+.primary{
+    background:#0f766e;
+    color:#fff;
+    border:0;
+}
+
+.ok{
+    background:#16a34a;
+    color:white;
+    border:0;
+}
+
+.bad{
+    background:#dc2626;
+    color:white;
+    border:0;
+}
+
+.muted{
+    color:#64748b;
+}
+
+.status{
+    padding:3px 8px;
+    border-radius:999px;
+    background:#e2e8f0;
+    display:inline-block;
+}
+
+.setting-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(320px,1fr));
+    gap:14px;
+}
+
+.setting{
+    border:1px solid #e2e8f0;
+    border-radius:10px;
+    padding:10px;
+}
+
+.setting form{
+    display:flex;
+    gap:8px;
+    margin-top:8px;
+}
+
+.setting input{
+    flex:1;
+    min-width:0;
+}
+
+.mono{
+    font-family:monospace;
+    word-break:break-all;
+}
+
+@media(max-width:900px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .setting-grid{
+        grid-template-columns:1fr;
+    }
+
+    .brand-title{
+        font-size:20px;
+    }
+
+    .icon-nav a,
+    .icon-nav button{
+        height:46px;
+        font-size:23px;
+    }
+
+}
+
+
+.copy-actions{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    min-width:105px;
+}
+
+.copy-mini{
+    width:100%;
+    border:0;
+    background:#ccfbf1;
+    color:#115e59;
+    padding:8px 9px;
+    border-radius:8px;
+    font-weight:800;
+    white-space:nowrap;
+    cursor:pointer;
+}
+
+.copy-mini:active{
+    background:#99f6e4;
+}
+
+.copy-result{
+    min-height:16px;
+    margin-top:5px;
+    color:#0f766e;
+    font-size:12px;
+    font-weight:700;
+}
+
+
+.gift-user-code{min-width:150px}.gift-user{font-weight:800}.gift-code-btn{margin-top:7px;border:0;background:#14b8a6;color:#fff;padding:8px 18px;border-radius:9px;font-weight:800;cursor:pointer}.gift-code-btn:active{background:#0f766e}.gift-modal{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center;padding:18px}.gift-modal.hidden{display:none}.gift-modal-card{position:relative;width:min(100%,480px);max-height:85vh;overflow:auto;background:#fff;color:#0f172a;border-radius:18px;padding:22px;box-shadow:0 18px 55px rgba(0,0,0,.35)}.gift-modal-card h2{margin:0 36px 18px 0}.gift-modal-close{position:absolute;right:13px;top:11px;width:36px;height:36px;border:0;border-radius:50%;background:#e2e8f0;font-size:26px;line-height:32px;cursor:pointer}.gift-popup-row{margin:12px 0;line-height:1.55}.gift-reward-list{margin:8px 0 16px;padding:12px 14px;background:#f1f5f9;border-radius:12px;line-height:1.75}.gift-reward-item{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #e2e8f0;padding:6px 0}.gift-reward-item:last-child{border-bottom:0}@media(max-width:700px){.gift-table th:nth-child(2),.gift-table td:nth-child(2){display:none}.gift-modal-card{padding:18px}}
+
+.donate-check{background:#14b8a6;color:#fff;border:0;font-weight:900}.donate-modal{position:fixed;inset:0;z-index:10050;background:rgba(15,23,42,.78);display:flex;align-items:center;justify-content:center;padding:12px}.donate-modal.hidden{display:none}.donate-card{width:min(100%,760px);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;padding:18px;position:relative}.donate-close{position:absolute;right:12px;top:10px;border:0;border-radius:50%;width:38px;height:38px;font-size:24px}.donate-day-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:14px 0}.donate-day-tabs button{padding:10px 4px;background:#ccfbf1;border:0;color:#115e59;font-weight:900}.donate-day-tabs button.active{background:#0f766e;color:#fff}.audit-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin:10px 0}.audit-entry{padding:9px 0;border-bottom:1px solid #e2e8f0}.audit-entry:last-child{border-bottom:0}.audit-source{font-weight:900}.audit-market{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px;margin-top:12px}.audit-source-list{padding-left:18px}.audit-status{font-size:18px;font-weight:900}.audit-review{display:flex;gap:8px;flex-wrap:wrap}.audit-review textarea{width:100%;min-height:70px}@media(max-width:700px){.donate-day-tabs{grid-template-columns:repeat(4,1fr)}.donate-card{padding:14px}}
+</style>
+</head>
+
+<body>
+
+{% set active_tab = request.query_params.get('tab', 'users') %}
+
+<!-- ======================================================
+     HEADER
+====================================================== -->
+
+<div class="top">
+
+    <div class="brand">
+
+        <div class="brand-title">
+            Wealth Tree 2026
+        </div>
+
+        <div class="brand-admin">
+            Admin : KuDoMasTer
+        </div>
+
+    </div>
+
+    <div class="top-line"></div>
+
+    <div class="icon-nav">
+
+        <a
+            href="/admin?tab=users"
+            class="{% if active_tab == 'users' %}active{% endif %}"
+            title="User"
+            aria-label="User"
+        >
+            👤
+        </a>
+
+        <a
+            href="/admin?tab=reviews&status=pending_review"
+            class="{% if active_tab == 'reviews' %}active{% endif %}"
+            title="Duyệt Link"
+            aria-label="Duyệt Link"
+        >
+            🔗
+        </a>
+
+        <a
+            href="/admin?tab=settings"
+            class="
+{% if active_tab == 'settings' %}active{% endif %}"
+            title="Cấu hình"
+            aria-label="Cấu hình"
+        >
+            ⚙️
+        </a>
+
+        <a
+            href="/admin?tab=giftcode"
+            class="{% if active_tab == 'giftcode' %}active{% endif %}"
+            title="GiftCode"
+            aria-label="GiftCode"
+        >
+            🎁
+        </a>
+
+        <a
+            href="/admin?tab=donate&donate_status=pending_review"
+            class="{% if active_tab == 'donate' %}active{% endif %}"
+            title="Donate Audit"
+            aria-label="Donate Audit"
+        >
+            ❤️
+        </a>
+
+        <form
+            class="logout-form"
+            method="post"
+            action="/admin/logout"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf }}"
+            >
+
+            <button
+                type="submit"
+                title="Đăng xuất"
+                aria-label="Đăng xuất"
+            >
+                🚪
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="wrap">
+
+<!-- ======================================================
+     TAB DONATE AUDIT
+====================================================== -->
+{% if active_tab == 'donate' %}
+<h1 class="page-title">❤️ Donate Audit</h1>
+<div class="cards">
+  <div class="card">Chờ duyệt<b>{{ donate_stats.pending }}</b></div>
+  <div class="card">Đã duyệt<b>{{ donate_stats.approved }}</b></div>
+  <div class="card">Từ chối<b>{{ donate_stats.rejected }}</b></div>
+  <div class="card">Xu Donate đã duyệt<b>{{ "{:,}".format(donate_stats.total_xu) }}</b></div>
+</div>
+<div class="panel">
+  <div class="tabs">
+    <a class="{% if donate_status == 'pending_review' %}active{% endif %}" href="/admin?tab=donate&donate_status=pending_review">⏳ Chờ duyệt</a>
+    <a class="{% if donate_status == 'approved' %}active{% endif %}" href="/admin?tab=donate&donate_status=approved">😘 Đã duyệt</a>
+    <a class="{% if donate_status == 'rejected' %}active{% endif %}" href="/admin?tab=donate&donate_status=rejected">😡 Từ chối</a>
+  </div>
+  <p class="muted">Chỉ User đã tạo đơn Donate mới xuất hiện tại đây. Audit là snapshot tại thời điểm tạo đơn.</p>
+  <div class="scroll"><table><thead><tr><th>Đơn</th><th>User</th><th>Donate</th><th>Đánh giá</th><th>Ngày tạo</th><th>Kiểm tra</th><th>Duyệt</th></tr></thead><tbody>
+  {% for d in donate_rows %}
+    <tr>
+      <td>#{{ d.order.id }}</td>
+      <td><b>{{ d.user.username }}</b><br>ID #{{ d.user.id }}<br>UID {{ d.user.telegram_uid }}<br><b>{{ d.order.donor_full_name or "-" }}</b><br><span class="muted">{{ d.order.donor_note or "-" }}</span></td>
+      <td>{{ "{:,}".format(d.order.amount) }} Xu<br><span class="muted">Giữ: {{ "{:,}".format(d.order.held_amount) }}</span></td>
+      <td>{% if d.order.audit_status == 'valid' %}😘 HỢP LỆ{% elif d.order.audit_status == 'invalid' %}😡 KHÔNG HỢP LỆ{% else %}🤔 CẦN KIỂM TRA{% endif %}</td>
+      <td>{{ fmt(d.order.created_at) }}</td>
+      <td><button type="button" class="donate-check" onclick="openDonateAudit({{ d.order.id }})">🔎 CHECK</button>
+        <script type="application/json" id="donate-json-{{ d.order.id }}">{{ {"snapshot": d.snapshot, "amount": d.order.amount, "balance_before": d.order.balance_before, "balance_after_hold": d.order.balance_after_hold, "user": d.user.username, "user_id": d.user.id, "donor_full_name": d.order.donor_full_name, "donor_note": d.order.donor_note}|tojson }}</script>
+      </td>
+      <td>
+      {% if d.order.status == 'pending_review' %}
+        <form method="post" action="/admin/donate/{{ d.order.id }}/review">
+          <input type="hidden" name="csrf_token" value="{{ csrf }}">
+          <textarea name="reason" placeholder="Lý do nếu từ chối"></textarea>
+          <div class="audit-review"><button class="ok" name="decision" value="approve">😘 Duyệt</button><button class="bad" name="decision" value="reject">😡 Từ chối</button></div>
+        </form>
+      {% else %}
+        {{ d.order.status }}{% if d.order.reject_reason %}<br>{{ d.order.reject_reason }}{% endif %}
+      {% endif %}
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="7">Chưa có đơn Donate ở trạng thái này.</td></tr>
+  {% endfor %}
+  </tbody></table></div>
+</div>
+
+<div id="donateModal" class="donate-modal hidden" onclick="closeDonateAudit(event)">
+  <div class="donate-card" onclick="event.stopPropagation()">
+    <button class="donate-close" type="button" onclick="closeDonateAudit()">×</button>
+    <h2 id="donateTitle">❤️ DONATE AUDIT</h2>
+    <div id="donateSummary" class="audit-box"></div>
+    <div id="donateDayTabs" class="donate-day-tabs"></div>
+    <div id="donateDayBody"></div>
+  </div>
+</div>
+{% endif %}
+
+
+
+
+<!-- ======================================================
+     TAB 1 - USER
+====================================================== -->
+
+{% if active_tab == 'users' %}
+
+<h1 class="page-title">
+    👤 Quản lý User
+</h1>
+
+<div class="cards">
+
+    <div class="card">
+        Tổng User
+        <b>{{ stats.users }}</b>
+    </div>
+
+    <div class="card">
+        User hoạt động
+        <b>{{ stats.active }}</b>
+    </div>
+
+    <div class="card">
+        Tổng Xu
+        <b>{{ "{:,}".format(stats.coin) }}</b>
+    </div>
+
+    <div class="card">
+        Tổng WT
+        <b>{{ "{:,}".format(stats.wt) }}</b>
+    </div>
+
+    <div class="card">
+        Vượt Link chờ duyệt
+        <b>{{ stats.pending }}</b>
+    </div>
+
+</div>
+
+
+<div class="panel">
+
+    <h2>📊 Toàn hệ thống</h2>
+
+    <div class="row">
+
+        <span class="status">
+            Lướt Web:
+            {{ task_stats.browse }} lượt
+        </span>
+
+        <span class="status">
+            QC Thưởng:
+            {{ task_stats.rewarded }} lượt
+        </span>
+
+        <span class="status">
+            Vượt Link:
+            {{ task_stats.shortlink }} lượt
+        </span>
+
+    </div>
+
+</div>
+
+
+<div class="panel">
+
+    <h2>👥 Danh sách User</h2>
+
+    <form
+        class="row"
+        method="get"
+        action="/admin"
+    >
+
+        <input
+            type="hidden"
+            name="tab"
+            value="users"
+        >
+
+        <input
+            name="q"
+            value="{{ q }}"
+            placeholder="Username / Telegram UID / @username"
+            style="min-width:280px;flex:1"
+        >
+
+        <button
+            type="submit"
+            class="primary"
+        >
+            Tìm User
+        </button>
+
+    </form>
+
+    <br>
+
+    <div class="scroll">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tài khoản</th>
+                    <th>Telegram</th>
+                    <th>IP đăng ký / hiện tại</th>
+                    <th>Xu</th>
+                    <th>Ngày tạo</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for u in users %}
+
+                <tr>
+
+                    <td>
+                        {{ u.id }}
+                    </td>
+
+                    <td>
+                        <a href="/admin/users/{{ u.id }}">
+                            <b>{{ u.username }}</b>
+                        </a>
+                    </td>
+
+                    <td>
+                        {{ u.telegram_uid }}
+                        <br>
+                        @{{ u.telegram_username or '-' }}
+                    </td>
+
+                    <td>
+                        {{ u.registered_ip or '-' }}
+                        <br>
+                        {{ u.current_ip or '-' }}
+                    </td>
+
+                    <td>
+                        {{ u.coin_balance }}
+                    </td>
+
+                    <td>
+                        {{ fmt(u.created_at) }}
+                    </td>
+
+                    <td>
+                        {{ 'Hoạt động' if u.is_active else 'Đã khóa' }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ======================================================
+     TAB 2 - DUYỆT LINK
+====================================================== -->
+
+{% if active_tab == 'reviews' %}
+
+<h1 class="page-title">
+    🔗 Duyệt Link
+</h1>
+
+<div class="panel">
+
+    <h2>
+        Kiểm tra / duyệt Vượt Link
+    </h2>
+
+    <form
+        class="row"
+        method="get"
+        action="/admin"
+    >
+
+        <input
+            type="hidden"
+            name="tab"
+            value="reviews"
+        >
+
+        <input
+            name="code"
+            value="{{ code }}"
+            placeholder="Mã NVx-XXXXXX / ID / Token / Short link"
+            style="min-width:280px;flex:1"
+        >
+
+        <button
+            type="submit"
+            class="primary"
+        >
+            Tìm
+        </button>
+
+    </form>
+
+
+    <div class="tabs">
+
+        <a
+            class="{% if status == 'pending_review' %}active{% endif %}"
+            href="/admin?tab=reviews&status=pending_review"
+        >
+            ⏳ Chờ duyệt
+        </a>
+
+        <a
+            class="{% if status == 'approved' %}active{% endif %}"
+            href="/admin?tab=reviews&status=approved"
+        >
+            ✅ Đã duyệt
+        </a>
+
+        <a
+            class="{% if status == 'rejected' %}active{% endif %}"
+            href="/admin?tab=reviews&status=rejected"
+        >
+            ❌ Từ chối
+        </a>
+
+    </div>
+
+
+    <div class="scroll">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Mã / NV</th>
+                    <th>User / IP</th>
+                    <th>Token + Link</th>
+                    <th>Thưởng / Giờ</th>
+                    <th>Kiểm tra tay</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for attempt,u in reviews %}
+
+                <tr>
+
+                    <td>
+
+                        <b>
+                            {{ attempt.shortlink_code_plain or ('#' ~ attempt.id) }}
+                        </b>
+
+                        <br>
+
+                        NV{{ attempt.shortlink_nv }}
+                        ·
+                        {{ attempt.shortlink_provider }}
+
+                        <br>
+
+                        <span class="status">
+                            {{ attempt.status }}
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <a href="/admin/users/{{ u.id }}">
+                            {{ u.username }}
+                        </a>
+
+                        <br>
+
+                        UID {{ u.telegram_uid }}
+
+                        <br>
+
+                        IP {{ attempt.issued_ip or '-' }}
+
+                    </td>
+
+
+                    <td>
+
+<div class="copy-actions">
+
+<button
+type="button"
+class="copy-mini"
+data-copy='{{ (attempt.shortlink_token_value or "")|tojson }}'
+onclick="copyAdminValue(this)"
+>
+📋 Token
+</button>
+
+<button
+type="button"
+class="copy-mini"
+data-copy='{{ (attempt.shortlink_destination_url or "")|tojson }}'
+onclick="copyAdminValue(this)"
+>
+📋 Link đích
+</button>
+
+<button
+type="button"
+class="copy-mini"
+data-copy='{{ (attempt.shortlink_shortened_url or "")|tojson }}'
+onclick="copyAdminValue(this)"
+>
+📋 Short Link
+</button>
+
+</div>
+
+<div class="copy-result"></div>
+
+</td>
+
+
+                    <td>
+
+                        <b>
+                            {{ attempt.shortlink_reward_coin }} Xu
+                        </b>
+
+                        <br>
+
+                        Gửi:
+                        {{ fmt(attempt.shortlink_submitted_at) }}
+
+                        <br>
+
+                        Review:
+                        {{ fmt(attempt.shortlink_reviewed_at) }}
+
+                        {% if attempt.shortlink_reject_reason %}
+
+                            <br>
+
+                            <b>Lý do:</b>
+                            {{ attempt.shortlink_reject_reason }}
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        {% if attempt.status == 'pending_review' %}
+
+                        <form
+                            method="post"
+                            action="/admin/shortlinks/{{ attempt.id }}/review"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf }}"
+                            >
+
+                            <textarea
+                                name="reason"
+                                placeholder="Lý do nếu từ chối"
+                                rows="3"
+                            ></textarea>
+
+                            <div
+                                class="row"
+                                style="margin-top:7px"
+                            >
+
+                                <button
+                                    class="ok"
+                                    name="decision"
+                                    value="approve"
+                                >
+                                    Duyệt +{{ attempt.shortlink_reward_coin }} Xu
+                                </button>
+
+                                <button
+                                    class="bad"
+                                    name="decision"
+                                    value="reject"
+                                >
+                                    Từ chối
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                        {% else %}
+
+                            -
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ======================================================
+     TAB 3 - GIFTCODE
+====================================================== -->
+
+{% if active_tab == 'giftcode' %}
+
+<h1 class="page-title">🎁 GiftCode tự động</h1>
+
+<div class="cards">
+    <div class="card">Tổng đợt<b>{{ gift_stats.batches }}</b></div>
+    <div class="card">Tổng mã<b>{{ gift_stats.total }}</b></div>
+    <div class="card">Đang hiệu lực<b>{{ gift_stats.active }}</b></div>
+    <div class="card">Đã nhận<b>{{ gift_stats.used }}</b></div>
+</div>
+
+<div class="panel">
+<h2>⚙️ Cấu hình GiftCode</h2>
+<p class="muted">Bot tự phát từ giờ bắt đầu đến giờ kết thúc. Mỗi giờ chọn ngẫu nhiên phút 00 đến giới hạn phút. Mỗi user active nhận một mã riêng.</p>
+<div class="setting-grid">
+{% for s in gift_settings %}
+<div class="setting">
+<b>{{ s.label }}</b>
+<div class="muted mono">{{ s.key }}</div>
+<form method="post" action="/admin/settings">
+<input type="hidden" name="csrf_token" value="{{ csrf }}">
+<input type="hidden" name="key" value="{{ s.key }}">
+<input name="value" value="{{ s.value }}" inputmode="decimal">
+<button type="submit" class="primary">Lưu</button>
+</form>
+</div>
+{% endfor %}
+</div>
+</div>
+
+<div class="panel">
+<h2>🕐 Các đợt phát gần nhất</h2>
+<div class="scroll"><table>
+<thead><tr><th>Đợt</th><th>Lịch phát</th><th>QC/Hạn</th><th>User</th><th>Gửi lỗi</th><th>Đã dùng</th><th>Trạng thái</th></tr></thead>
+<tbody>
+{% for b in gift_batches %}
+<tr>
+<td><b>#{{ b.id }}</b><br>{{ b.batch_key }}</td>
+<td>{{ fmt(b.scheduled_at) }}</td>
+<td>Random từng mã / {{ b.expiry_minutes }}p</td>
+<td>{{ b.total_users }}</td>
+<td>{{ b.sent_count }} / {{ b.failed_count }}</td>
+<td>{{ b.used_count }}</td>
+<td><span class="status">{{ b.status }}</span></td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+</div>
+
+<div class="panel">
+<h2>🔎 Mã GiftCode</h2>
+<form class="row" method="get" action="/admin">
+<input type="hidden" name="tab" value="giftcode">
+<input name="gift_q" value="{{ gift_q }}" placeholder="GiftCode / Username / UID" style="min-width:280px;flex:1">
+<button class="primary">Tìm</button>
+</form><br>
+<div class="scroll"><table class="gift-table">
+<thead><tr><th>User + Mã</th><th>Đợt/STT</th><th>QC</th><th>Phát/Hết hạn</th><th>Trạng thái</th></tr></thead>
+<tbody>
+{% for row in gift_codes %}
+{% set g = row.gift %}
+{% set u = row.user %}
+{% set b = row.batch %}
+<tr>
+<td class="gift-user-code">
+  <a class="gift-user" href="/admin/users/{{ u.id }}">{{ u.username }}</a>
+  <div class="muted">UID {{ u.telegram_uid }}</div>
+  <button
+    type="button"
+    class="gift-code-btn"
+    data-code="{{ g.code }}"
+    data-user="{{ u.username }}"
+    data-time="{{ fmt(g.redeemed_at) if g.redeemed_at else '-' }}"
+    data-status="{{ g.status }}"
+    data-rewards='{{ row.reward_lines|tojson }}'
+    onclick="openGiftCodePopup(this)"
+  >Mã</button>
+</td>
+<td>#{{ g.batch_id }} / {{ g.sequence_no }}</td>
+<td>{{ g.required_seconds }}s<br>HB {{ g.ad_heartbeat_count }}</td>
+<td>{{ fmt(g.issued_at) }}<br>{{ fmt(g.expires_at) }}</td>
+<td><span class="status">{{ g.status }}</span>{% if g.delivery_error %}<br><span class="muted">Gửi lỗi</span>{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody></table></div>
+
+<div id="giftCodeModal" class="gift-modal hidden" onclick="giftModalBackdrop(event)">
+  <div class="gift-modal-card">
+    <button type="button" class="gift-modal-close" onclick="closeGiftCodePopup()">×</button>
+    <h2>🎁 Chi tiết GiftCode</h2>
+    <div class="gift-popup-row"><b>User:</b> <span id="giftPopupUser">-</span></div>
+    <div class="gift-popup-row"><b>Mã:</b> <span id="giftPopupCode" class="mono">-</span></div>
+    <div class="gift-popup-row"><b>Thưởng:</b></div>
+    <div id="giftPopupRewards" class="gift-reward-list">-</div>
+    <div class="gift-popup-row"><b>Thời gian nhập:</b> <span id="giftPopupTime">-</span></div>
+    <div class="gift-popup-row"><b>Trạng thái:</b> <span id="giftPopupStatus">-</span></div>
+  </div>
+</div>
+</div>
+
+{% endif %}
+
+
+<!-- ======================================================
+     TAB 3 - CẤU HÌNH
+====================================================== -->
+
+{% if active_tab == 'settings' %}
+
+<h1 class="page-title">
+    ⚙️ Cấu hình
+</h1>
+
+
+<div class="panel">
+
+    <h2>
+        ⚙️ Cấu hình Game
+    </h2>
+
+    <p class="muted">
+        Các giá trị lưu trực tiếp trong database.
+    </p>
+
+
+    {% for group,rows in settings_groups.items() %}
+
+        <h3>
+            {{ group }}
+        </h3>
+
+        <div class="setting-grid">
+
+        {% for s in rows %}
+
+            <div class="setting">
+
+                <b>
+                    {{ s.label }}
+                </b>
+
+                <div class="muted mono">
+                    {{ s.key }}
+                </div>
+
+                <form
+                    method="post"
+                    action="/admin/settings"
+                >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="key"
+                        value="{{ s.key }}"
+                    >
+
+                    <input
+                        name="value"
+                        value="{{ s.value }}"
+                        inputmode="decimal"
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary"
+                    >
+                        Lưu
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+<div
+    class="panel"
+    id="security"
+>
+
+    <h2>
+        🔐 Bảo mật Admin
+    </h2>
+
+    <form
+        class="row"
+        method="post"
+        action="/admin/password"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf }}"
+        >
+
+        <input
+            type="password"
+            name="current_password"
+            placeholder="Mật khẩu hiện tại"
+            required
+        >
+
+        <input
+            type="password"
+            name="new_password"
+            placeholder="Mật khẩu mới (>=10 ký tự)"
+            required
+        >
+
+        <button
+            type="submit"
+            class="primary"
+        >
+            Đổi mật khẩu
+        </button>
+
+    </form>
+
+</div>
+
+
+<div class="panel">
+
+    <h2>
+        🧾 Nhật ký Admin
+    </h2>
+
+    <div class="scroll">
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Thời gian</th>
+                    <th>Action</th>
+                    <th>Đối tượng</th>
+                    <th>Chi tiết</th>
+                    <th>IP</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for a in audits %}
+
+                <tr>
+
+                    <td>
+                        {{ fmt(a.created_at) }}
+                    </td>
+
+                    <td>
+                        {{ a.action }}
+                    </td>
+
+                    <td>
+                        {{ a.target_type or '-' }}
+                        {{ a.target_id or '' }}
+                    </td>
+
+                    <td>
+                        {{ a.detail or '-' }}
+                    </td>
+
+                    <td>
+                        {{ a.ip_address or '-' }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+</div>
+
+
+<script>
+async function copyAdminValue(btn){
+
+    const raw = btn.getAttribute('data-copy') || '""';
+
+    let value = '';
+
+    try{
+        value = JSON.parse(raw);
+    }catch(e){
+        value = raw;
+    }
+
+    const cell = btn.closest('td');
+    const result = cell.querySelector('.copy-result');
+
+    if(!value){
+        result.textContent = 'Không có dữ liệu';
+        return;
+    }
+
+    try{
+
+        await navigator.clipboard.writeText(value);
+
+        result.textContent = '✅ Đã copy';
+
+    }catch(e){
+
+        const temp = document.createElement('textarea');
+
+        temp.value = value;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+
+        document.body.appendChild(temp);
+
+        temp.select();
+
+        try{
+            document.execCommand('copy');
+            result.textContent = '✅ Đã copy';
+        }catch(_){
+            result.textContent = '❌ Copy thất bại';
+        }
+
+        temp.remove();
+    }
+
+    setTimeout(() => {
+        result.textContent = '';
+    }, 1500);
+}
+</script>
+
+
+<script>
+function openGiftCodePopup(btn){
+  const modal=document.getElementById('giftCodeModal');
+  const rewardsEl=document.getElementById('giftPopupRewards');
+  document.getElementById('giftPopupUser').textContent=btn.dataset.user||'-';
+  document.getElementById('giftPopupCode').textContent=btn.dataset.code||'-';
+  document.getElementById('giftPopupTime').textContent=btn.dataset.time||'-';
+  document.getElementById('giftPopupStatus').textContent=btn.dataset.status||'-';
+  let rewards=[];
+  try{rewards=JSON.parse(btn.dataset.rewards||'[]')}catch(_){rewards=[]}
+  rewardsEl.innerHTML='';
+  if(!rewards.length){rewardsEl.textContent='Không có phần thưởng.'}
+  else{
+    rewards.forEach((line,index)=>{
+      const div=document.createElement('div');
+      div.className='gift-reward-item';
+      const clean=String(line).replace(/^([^:]+):\s*\+?(.+)$/, '$1|$2').split('|');
+      const name=document.createElement('span');
+      name.textContent=(index+1)+'. '+(clean[0]||line);
+      const qty=document.createElement('b');
+      qty.textContent='x'+(clean[1]||'');
+      div.append(name,qty);
+      rewardsEl.appendChild(div);
+    });
+  }
+  modal.classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+function closeGiftCodePopup(){
+  document.getElementById('giftCodeModal').classList.add('hidden');
+  document.body.style.overflow='';
+}
+function giftModalBackdrop(event){if(event.target.id==='giftCodeModal')closeGiftCodePopup()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGiftCodePopup()});
+</script>
+
+<script>
+let donateAuditData=null;
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtXu(v){return Number(v||0).toLocaleString('vi-VN')+' Xu';}
+function statusText(s){return s==='valid'?'😘 HỢP LỆ':(s==='invalid'?'😡 KHÔNG HỢP LỆ':'🤔 CẦN KIỂM TRA');}
+function openDonateAudit(id){
+  const el=document.getElementById('donate-json-'+id); if(!el)return;
+  const payload=JSON.parse(el.textContent||'{}');
+  donateAuditData=payload.snapshot||{};
+  document.getElementById('donateTitle').textContent='❤️ DONATE AUDIT #'+id;
+  const sum=donateAuditData.summary||{};
+  document.getElementById('donateSummary').innerHTML=`<b>User:</b> ${esc(payload.user)} — ID #${esc(payload.user_id)}<br><b>Họ và Tên:</b> ${esc(payload.donor_full_name||'-')}<br><b>Ghi chú:</b> ${esc(payload.donor_note||'-')}<br><b>Donate:</b> ${fmtXu(payload.amount)}<br><b>Số dư lúc tạo đơn:</b> ${fmtXu(payload.balance_before)}<br><b>Sau tạm giữ:</b> ${fmtXu(payload.balance_after_hold)}<br><b>Tuần:</b> ${esc(donateAuditData.week_start)} → ${esc(donateAuditData.week_end)}<br><b>Snapshot:</b> ${esc(donateAuditData.cutoff)}<br><b>Tổng Xu kiếm:</b> +${fmtXu(sum.income)}<br><b>Tổng Xu chi:</b> ${fmtXu(sum.spend)}<br><b>Chênh lệch Ledger:</b> ${fmtXu(sum.ledger_difference)}<br><span class="audit-status">${statusText(sum.status)}</span>`;
+  const tabs=document.getElementById('donateDayTabs'); tabs.innerHTML='';
+  (donateAuditData.days||[]).forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d.label;b.onclick=()=>renderDonateDay(i);tabs.appendChild(b);});
+  document.getElementById('donateModal').classList.remove('hidden'); document.body.style.overflow='hidden'; renderDonateDay(0);
+}
+function closeDonateAudit(){document.getElementById('donateModal')?.classList.add('hidden');document.body.style.overflow='';}
+function sourceDetail(x){
+  const m=x.metadata||{}; let extra='';
+  if(x.source_type==='TREE_HARVEST')extra=`<br>Cây: LV${esc(m.tree_level??'-')}<br>Nước sử dụng: ${esc(m.water_used??'-')}`;
+  if(x.source_type==='SHORTLINK_REWARD')extra=`<br>NV${esc(m.nv??'-')} / Lượt #${esc(m.task_attempt_id??x.source_id??'-')}`;
+  if(x.source_type==='GIFTCODE_REWARD')extra=`<br>GiftCode #${esc(m.gift_id??x.source_id??'-')}<br>Mã: ${esc(m.code??'-')}`;
+  return `<div class="audit-entry"><div class="audit-source">${esc(x.source_name)}</div><b>${x.amount>=0?'+':''}${fmtXu(x.amount)}</b>${extra}<br><span class="muted">Thời gian: ${esc(x.time)} • Số dư ${fmtXu(x.balance_before)} → ${fmtXu(x.balance_after)}</span></div>`;
+}
+function marketDetail(t){
+  let src=(t.sources||[]).map(s=>`<li>${esc(s.source_type)}${s.source_id?' #'+esc(s.source_id):''}: <b>×${esc(s.quantity)}</b>${s.description?' — '+esc(s.description):''}</li>`).join('');
+  let sourceStatus=t.unknown_qty>0?`🤔 ${esc(t.unknown_qty)} VP KHÔNG XÁC ĐỊNH NGUỒN`:'😘 HỢP LỆ';
+  return `<div class="audit-market"><b>🏪 Giao dịch #${esc(t.trade_id)}</b><br><br><b>Người bán:</b> ${esc(t.seller_username)} — ID #${esc(t.seller_account_id)}<br><b>Người mua:</b> ${esc(t.buyer_username)} — ID #${esc(t.buyer_account_id)}<br><br><b>Vật phẩm:</b> ${esc(t.item_name)}<br><b>Nguồn vật phẩm:</b><ul class="audit-source-list">${src||'<li>Không có dữ liệu</li>'}</ul><b>${sourceStatus}</b><br><br>Số lượng: ${esc(t.quantity)}<br>Đơn giá: ${fmtXu(t.unit_price)}<br>Thành tiền: ${fmtXu(t.gross_amount)}<br>Trừ thuế ${esc(t.tax_percent)}%: ${fmtXu(t.tax_amount)}<br>Xu người bán thực nhận: +${fmtXu(t.seller_net)}<br><br><b>Đối chiếu:</b><br>User B bị trừ: -${fmtXu(t.gross_amount)}<br>User A được cộng/chờ nhận: +${fmtXu(t.seller_net)}<br>Thuế hệ thống: +${fmtXu(t.tax_amount)}<br>Chênh lệch: ${fmtXu(Number(t.gross_amount)-Number(t.seller_net)-Number(t.tax_amount))}<br><b>😘 KHỚP</b><br><span class="muted">Thời gian: ${esc(t.time)}</span></div>`;
+}
+function renderDonateDay(i){
+  const d=(donateAuditData.days||[])[i]; if(!d)return;
+  document.querySelectorAll('#donateDayTabs button').forEach((b,n)=>b.classList.toggle('active',n===i));
+  if(d.future){document.getElementById('donateDayBody').innerHTML=`<div class="audit-box"><h3>📅 ${esc(d.label)} - ${esc(d.date)}</h3><p>Chưa tới thời điểm này khi đơn Donate được tạo.</p></div>`;return;}
+  const entries=(d.details||[]).map(sourceDetail).join('')||'<p>Không có biến động Xu.</p>';
+  const markets=(d.market_trades||[]).map(marketDetail).join('');
+  document.getElementById('donateDayBody').innerHTML=`<div class="audit-box"><h3>📅 ${esc(d.label)} - ${esc(d.date)}</h3><b>Tổng Xu kiếm được: +${fmtXu(d.income)}</b><br><b>Tổng Xu chi: ${fmtXu(d.spend)}</b><hr>${entries}<div class="audit-status">${statusText(d.status)}</div></div>${markets}`;
+}
+</script>
+</body>
+</html>
